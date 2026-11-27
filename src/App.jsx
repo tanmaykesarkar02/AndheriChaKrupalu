@@ -18,8 +18,15 @@ export default function App() {
   return (
     <div className="min-h-screen w-full relative overflow-x-hidden">
       <WelcomeModal />
-      <AnnouncementBar />
-      <Navbar />
+
+      {/* Fixed top stack: Announcement bar + Navbar together */}
+      <div className="fixed top-0 left-0 w-full z-50 flex flex-col">
+        <AnnouncementBar />
+        <Navbar />
+      </div>
+
+      {/* Spacer to push content below the fixed stack */}
+      <div style={{ height: "var(--top-stack-height, 96px)" }} />
       <Hero />
       <WhoWeAre />
       <section className="px-6 sm:px-10 pb-14 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-center gap-6 lg:gap-16">

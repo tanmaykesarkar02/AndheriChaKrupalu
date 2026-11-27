@@ -4,7 +4,7 @@ import navbarLogo from "../assets/navbar.png";
 
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Gallery", href: "#gallery"},
+  { label: "Gallery", href: "#gallery" },
   { label: "Blog", href: "#blog" },
   { label: "About Us", href: "#about" },
   { label: "Contact Us", href: "#about" },
@@ -16,12 +16,12 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className="sticky top-0 z-40 flex items-center ml-auto px-5 sm:px-10 py-2 border-b"
+        className="relative w-full z-40 flex items-center px-5 sm:px-10 py-2 border-b"
         style={{
           background: "linear-gradient(90deg, var(--night-navy), #6B0033)",
           borderColor: "rgba(212,175,55,0.4)",
         }}
-      >&nbsp;&nbsp;&nbsp;&nbsp;
+      >
         <img
           src={navbarLogo}
           alt="अंधेरीचा कृपाळू"
@@ -29,9 +29,9 @@ export default function Navbar() {
         />
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-8 ml-auto">
           {navLinks.map((link) => (
-            <a
+            
               key={link.label}
               href={link.href}
               className="flex items-center gap-1 text-sm font-medium tracking-wide transition-colors hover:opacity-80"
@@ -46,7 +46,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setMenuOpen((v) => !v)}
-          className="p-2 rounded-md md:hidden"
+          className="p-2 rounded-md md:hidden ml-auto"
           style={{ color: "var(--gold-light)" }}
           aria-label="Toggle menu"
         >
@@ -60,7 +60,7 @@ export default function Navbar() {
           style={{ background: "var(--night-navy)", borderColor: "var(--royal-gold)" }}
         >
           {navLinks.map((link) => (
-            <a
+            
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
